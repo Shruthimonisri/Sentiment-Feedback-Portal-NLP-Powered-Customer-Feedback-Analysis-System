@@ -1,0 +1,2 @@
+# Sentiment-Feedback-Portal-NLP-Powered-Customer-Feedback-Analysis-System
+The **Sentiment Feedback Portal** is a full-stack Machine Learning project that allows users to submit feedback, automatically analyze its sentiment using an NLP classifier, and store the results in a MySQL database.   It features a clean front-end UI, a Python/Flask backend, and a trained sentiment analysis model built using Scikit-learn.  ---
