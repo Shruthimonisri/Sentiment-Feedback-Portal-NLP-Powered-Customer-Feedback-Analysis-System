@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #15aabf, #4c6ef5);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 480px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            animation: pop 0.5s ease;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .sentiment-box {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .positive { background: #2f9e44; }
+        .negative { background: #e03131; }
+        .neutral { background: #adb5bd; color: #333; }
+
+        .back-btn {
+            margin-top: 15px;
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background: #4c6ef5;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.4s;
+        }
+
+        .back-btn:hover {
+            background: #364fc7;
+            transform: translateY(-2px);
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Sentiment Result</h2>
+
+        <p><b>Your Feedback:</b></p>
+        <p>{{ feedback }}</p>
+
+        <div class="sentiment-box 
+            {% if sentiment == 'Positive' %} positive
+            {% elif sentiment == 'Negative' %} negative
+            {% else %} neutral {% endif %}">
+            {{ sentiment }}
+        </div>
+
+        <a href="/" class="back-btn">Analyze Another Feedback</a>
+    </div>
+
+</body>
+</html>
